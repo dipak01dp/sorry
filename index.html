@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Special Message for You ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        :root { --accent: #ff3366; --bg: #0a0a0a; }
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            background-color: var(--bg);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .card {
+            width: 85%;
+            max-width: 360px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 35px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            z-index: 10;
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 2.5rem; color: var(--accent); margin-bottom: 10px; }
+        .typewriter { font-size: 0.95rem; line-height: 1.6; color: #ddd; min-height: 80px; margin-bottom: 20px; }
+
+        .btn-group { display: none; flex-direction: column; gap: 12px; position: relative; }
+        
+        .btn {
+            padding: 15px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .btn-yes { background: var(--accent); color: white; z-index: 5; }
+        
+        .btn-no { 
+            background: rgba(255,255,255,0.1); 
+            color: #aaa; 
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            transition: all 0.2s ease;
+        }
+
+        #choice-area, #final-area { display: none; }
+    </style>
+</head>
+<body onclick="spawnHeart(event)">
+
+    <div class="card">
+        <div id="intro-area">
+            <h1 id="title">Maaf Kr Do Na... 🥺</h1>
+            <div class="typewriter" id="text-box"></div>
+            
+            <div class="btn-group" id="btn-group-1">
+                <button class="btn btn-yes" onclick="showChoices()">I Forgive You ❤️</button>
+                <button class="btn btn-no" id="noBtn" onmouseover="dodge()" ontouchstart="dodge()">Nahi Maanungi</button>
+            </div>
+        </div>
+
+        <div id="choice-area">
+            <h1>Pakka? 😍</h1>
+            <p style="margin-bottom: 20px; color: #ccc;">Ek baar bol do...</p>
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+                <button class="btn btn-yes" onclick="showFinal()">I Love You ❤️</button>
+                <button class="btn btn-no" onclick="alert('Ab toh maan jao baccha! 🥺')">I Don't Love You</button>
+            </div>
+        </div>
+
+        <div id="final-area">
+            <h1>I Love You Too! ❤️</h1>
+            <h2 style="margin-top: 15px;">Baccha ab baat kro! 😍</h2>
+            <p style="font-size: 0.8rem; color: var(--accent); margin-top: 10px;">(I am waiting for your call 📞)</p>
+        </div>
+    </div>
+
+    <script>
+        const message = "Galti ho gayi, aage se aisa nahi hoga. Door rehkar ladne ka dil nahi karta... Please maan jao na? Maine ye website sirf tumhare liye banayi hai. ✨";
+        let charIndex = 0;
+
+        function type() {
+            if (charIndex < message.length) {
+                document.getElementById("text-box").innerHTML += message.charAt(charIndex);
+                charIndex++;
+                setTimeout(type, 45);
+            } else {
+                document.getElementById("btn-group-1").style.display = "flex";
+            }
+        }
+
+        function dodge() {
+            const btn = document.getElementById("noBtn");
+            
+            // 1. Pehle text badlo "Please" mein
+            btn.innerHTML = "Please? 🥺";
+            
+            // 2. Phir button ko bhagao (idhar udhar move kro)
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth - 40);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight - 40);
+            
+            btn.style.position = "fixed";
+            btn.style.left = x + "px";
+            btn.style.top = y + "px";
+            btn.style.zIndex = "1000";
+
+            // 3. 1 second baad wapas text change kro
+            setTimeout(() => {
+                btn.innerHTML = "Nahi Maanungi";
+            }, 1000);
+        }
+
+        function showChoices() {
+            confetti({ particleCount: 100, spread: 70, origin: { y: 0.8 } });
+            document.getElementById("intro-area").style.display = "none";
+            document.getElementById("choice-area").style.display = "block";
+        }
+
+        function showFinal() {
+            document.getElementById("choice-area").style.display = "none";
+            document.getElementById("final-area").style.display = "block";
+            
+            var end = Date.now() + (5 * 1000);
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff3366'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ffffff'] });
+                if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+
+        function spawnHeart(e) {
+            const h = document.createElement("div");
+            h.innerHTML = "❤️";
+            h.style.position = "fixed";
+            h.style.left = (e.clientX || e.touches[0].clientX) + "px";
+            h.style.top = (e.clientY || e.touches[0].clientY) + "px";
+            h.style.pointerEvents = "none";
+            h.style.fontSize = "20px";
+            document.body.appendChild(h);
+            
+            let pos = 0;
+            let id = setInterval(() => {
+                if (pos == 100) { clearInterval(id); h.remove(); }
+                else { pos++; h.style.top = (parseInt(h.style.top) - 1) + "px"; h.style.opacity = (1 - pos/100); }
+            }, 10);
+        }
+
+        window.onload = type;
+    </script>
+</body>
+</html>
